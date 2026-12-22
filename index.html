@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f3">
+  <meta name="description" content="A little anniversary letter made with love for Bebeng.">
+  <title>For my Bebeng ♡</title>
+  <style>
+    :root{--rose:#bd647d;--rose-dark:#91465e;--pink:#f4c5d0;--cream:#fffaf6;--ink:#59434a}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 12% 15%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 28%,#fff9 0 3px,transparent 4px),linear-gradient(145deg,#ffe5eb,#fff1e8 55%,#fce4ee);background-size:85px 85px,115px 115px,auto;overflow-x:hidden}
+    .wrap{width:min(760px,calc(100% - 28px));margin:auto;padding:38px 0 55px;position:relative}
+    .eyebrow{text-align:center;color:var(--rose-dark);letter-spacing:.18em;text-transform:uppercase;font:700 10px/1.6 Arial,sans-serif}
+    h1{text-align:center;font-size:clamp(2.5rem,9vw,4.5rem);line-height:1.04;margin:12px 0 8px;color:#a94f69;font-weight:500}
+    .subtitle{text-align:center;color:#956b76;font:14px Arial,sans-serif}
+    .ornament{text-align:center;font-size:25px;margin:20px 0}
+    .envelope-area{display:grid;place-items:center;margin:24px 0 10px}
+    .envelope{position:relative;width:min(300px,80vw);height:190px;border:0;background:transparent;cursor:pointer;padding:0;filter:drop-shadow(0 13px 15px #9d435d28);transition:transform .25s}
+    .envelope:hover{transform:translateY(-4px)}
+    .env-back{position:absolute;inset:13px 0 0;background:#e9a0af;border-radius:9px}
+    .env-front{position:absolute;inset:49px 0 0;background:#f5bdc8;clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px}
+    .env-flap{position:absolute;left:0;right:0;top:13px;height:108px;background:#f8cbd3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s ease;z-index:2}
+    .seal{position:absolute;z-index:3;left:50%;top:92px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:#c75f7b;color:white;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 7px #8b405355;transition:opacity .2s}
+    .envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}
+    .tap{text-align:center;font:13px Arial,sans-serif;color:#986879;margin:8px 0 25px}
+    .letter{display:none;background:#fffdfb;border:1px solid #f2d7de;border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:0 18px 50px #9d435d18;position:relative;animation:rise .7s ease both}
+    .letter.show{display:block}.letter:before{content:'♥';position:absolute;top:15px;right:20px;color:#e8a4b3;font-size:20px}
+    .letter h2{text-align:center;color:#a94f69;font-size:clamp(1.35rem,5vw,1.8rem);font-weight:500;line-height:1.35;margin:5px 0 28px}
+    .letter p{font-size:16px;line-height:1.95;margin:0 0 21px;overflow-wrap:anywhere}
+    .signoff{text-align:center;color:#a94f69;font-size:1.2rem;margin-top:30px}
+    .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 0}.actions[hidden]{display:none}
+    .actions button{border:1px solid #e6a7b5;background:#fff8fa;color:#984c63;border-radius:999px;padding:11px 17px;cursor:pointer;font:600 13px Arial,sans-serif;transition:.2s}
+    .actions button:hover{background:#fbe3e9;transform:translateY(-2px)}
+    footer{text-align:center;color:#a77b85;font:12px Arial,sans-serif;margin-top:35px}
+    .heart{position:fixed;bottom:-35px;z-index:10;pointer-events:none;animation:floatUp linear forwards;opacity:.85}
+    @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:480px){.wrap{padding-top:30px}.letter p{font-size:15px;line-height:1.9}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    @media print{body{background:white}.eyebrow,.subtitle,.ornament,.envelope-area,.tap,.actions,footer{display:none!important}.wrap{width:100%;padding:0}.letter{display:block!important;box-shadow:none;border:0}.letter p{font-size:12pt}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">A little something, made with love</div>
+    <h1>For my Bebeng</h1>
+    <div class="subtitle">Two years of us · December 23, 2026</div>
+    <div class="ornament">♡ &nbsp; ✿ &nbsp; ♡</div>
+
+    <div class="envelope-area">
+      <button class="envelope" id="envelope" aria-label="Open your anniversary letter" aria-expanded="false" aria-controls="letter">
+        <span class="env-back"></span><span class="env-flap"></span><span class="env-front"></span><span class="seal">♥</span>
+      </button>
+    </div>
+    <div class="tap" id="tapText">Tap the envelope to open your letter ♡</div>
+
+    <article class="letter" id="letter">
+      <h2>Happy 2nd Anniversary, Bebeng ko! ❤️</h2>
+      <p>Grabe, two years na ta noh dali ras panahon. Sahay noh, ma amaze ko mag huna² tag unsa pag start ato relationship. Na remember pa nako tung time nga ni chat kw saako na nadamgohan ko anay gikan HAHAHAHA, ngutana ka sa coverage exam ni Ma'am Retits. And ka remember paka adtong first time nato nanlaag. Ni adto tas Luneta standby anay didto chika² nya ge dugo ka adto na time if I remember correctly HAHAHAHA, Ka taas saato baktas² adto kaabot tas tumoy sa Boulevard.</p>
+      <p>Pinaka dli nako makalimtan jd adto is tung ni ingun ka na, na may rule ka nga ge set saimo self, na dli kw mo date ng klasmeyt. Nya ni ingun ka nga willing ka e break adto na rule para saako, kilig² ko ato beng. Hantod kuman beng, grateful ghapon ko na ge tagaan ko nimo ng chance ato.</p>
+      <p>You know beng, Nag chika² mi ato nila Ate Angel ug Jay² tung fiesta saila kyle, nangutana sila kung unsa dw ang favorite memory nako with you, honestly wla ko naka isip ng favorite memory. Dli kung sa ingun na wla koy favorite memory, pero kuan mn gd almost every moment na kaiban takaw amo jaon ako favorite. Kahit simple ra na adlaw, kahit walay espesyal na ganap, basta kaiban ko kw, Happy na ako. kumbaga your presence alone is enough erzz HAHAHAHAHA. Basta ikaw ang ako kaiban, paborito ko na nga adlaw hihi.</p>
+      <p>One of the many things I love about you beng is ang imoha personality. like wild but quiet ba na personality, kahimosh HAHAHA. Panagsa, mo kalit² rakw himuon nimo imong mga intrusive thoughts HAHAHAHAHA. Also Thankful ako beng kay always kw naga care saako. Ramdam jd nako unsa ko nimo ka mahal through those little things na imo gina buhat hihi. I hope kabalo ka nga nanotice nako na tanan, even adtong mga small things, na appreciate jd nako beng Salamat kaayo.</p>
+      <p>Now bebeng ko As we enter another year together, I want you to know that I still want all of this with you. I want to experience more ordinary days, more adventures, more laughter, more memories, and even the challenges that life might bring. I want to grow with you, achieve our dreams together, and see how far we can go hand in hand. I want to be there for you, support you, take care of you, and love you through all the different versions of yourself that you'll become.</p>
+      <p>And Bebeng, kani lang jd ako e ingun saimo ug gusto nako na ma remember nimo, I will always choose you. Not just on anniversaries, not just on our happiest days, but also on ordinary days and even during the difficult ones. Ikaw pa rin, palagi. I love you now, I will love you tomorrow, and I will continue loving you for as long as I am alive.</p>
+      <p>Happy 2nd Anniversary, my Bebeng. Hinaot nga kita gihapon, hangtod sa hangtod. I love you, always and forever. ❤️</p>
+      <div class="signoff">Always yours ♡</div>
+    </article>
+
+    <div class="actions" id="actions" hidden>
+      <button type="button" id="heartsButton">Send some hearts 💗</button>
+      <button type="button" onclick="window.print()">Print this letter</button>
+    </div>
+    <footer>Made with love, just for you. ♡</footer>
+  </main>
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const tapText = document.getElementById('tapText');
+    const actions = document.getElementById('actions');
+    let opened = false;
+
+    envelope.addEventListener('click', () => {
+      if (opened) return;
+      opened = true;
+      envelope.classList.add('open');
+      envelope.setAttribute('aria-expanded', 'true');
+      letter.classList.add('show');
+      tapText.textContent = 'A letter from my heart to yours ♡';
+      actions.hidden = false;
+      setTimeout(() => letter.scrollIntoView({behavior:'smooth', block:'start'}), 300);
+      makeHearts();
+    });
+
+    document.getElementById('heartsButton').addEventListener('click', makeHearts);
+    function makeHearts(){
+      const symbols = ['♥','♡','💕','💗'];
+      for(let i=0;i<18;i++){
+        const heart=document.createElement('span');
+        heart.className='heart';
+        heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+        heart.style.left=(Math.random()*100)+'vw';
+        heart.style.fontSize=(15+Math.random()*19)+'px';
+        heart.style.animationDuration=(3+Math.random()*3)+'s';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6500);
+      }
+    }
+  </script>
+</body>
+</html>
